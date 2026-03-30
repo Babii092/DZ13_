@@ -1,0 +1,44 @@
+
+@page "/"
+@using BookStore.Models
+@inject NavigationManager Nav
+
+<h3>Книжки</h3>
+
+<div>
+@foreach(var b in pagedBooks)
+{
+    <div style="border:1px solid #ccc; padding:10px; margin:5px; cursor:pointer"
+         @onclick="() => OpenBook(b.Id)">
+        <b>@b.Title</b><br/>
+        @b.Author<br/>
+        @b.Price грн
+    </div>
+}
+</div>
+
+<button @onclick="Prev" disabled="@(page==1)">Prev</button>
+<button @onclick="Next" disabled="@(page*pageSize>=books.Count)">Next</button>
+
+@code {
+    List<Book> books = new()
+    {
+        new Book{Id=1, Title="Book 1", Author="Author 1", Price=100, Description="Desc 1"},
+        new Book{Id=2, Title="Book 2", Author="Author 2", Price=200, Description="Desc 2"},
+        new Book{Id=3, Title="Book 3", Author="Author 3", Price=300, Description="Desc 3"},
+        new Book{Id=4, Title="Book 4", Author="Author 4", Price=400, Description="Desc 4"},
+        new Book{Id=5, Title="Book 5", Author="Author 5", Price=500, Description="Desc 5"}
+    };
+
+    int page = 1;
+    int pageSize = 2;
+
+    IEnumerable<Book> pagedBooks => books.Skip((page-1)*pageSize).Take(pageSize);
+
+    void Next(){ page++; }
+    void Prev(){ page--; }
+
+    void OpenBook(int id){
+        Nav.NavigateTo($"/book/{id}");
+    }
+}

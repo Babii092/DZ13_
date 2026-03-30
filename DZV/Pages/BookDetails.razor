@@ -1,0 +1,41 @@
+
+@page "/book/{Id:int}"
+@using BookStore.Models
+@inject NavigationManager Nav
+
+<h3>Книга</h3>
+
+@if(book!=null)
+{
+    <p><b>@book.Title</b></p>
+    <p>@book.Author</p>
+    <p>@book.Price грн</p>
+    <p>@book.Description</p>
+
+    <button @onclick="Delete">Видалити</button>
+    <button @onclick="Update">Оновити</button>
+    <button @onclick="Back">Назад</button>
+}
+
+@code {
+    [Parameter] public int Id {get;set;}
+
+    Book book;
+
+    protected override void OnInitialized()
+    {
+        book = new Book{Id=Id, Title="Book "+Id, Author="Author "+Id, Price=100*Id, Description="Desc "+Id};
+    }
+
+    void Delete(){
+        book = null;
+    }
+
+    void Update(){
+        if(book!=null) book.Title += " (updated)";
+    }
+
+    void Back(){
+        Nav.NavigateTo("/");
+    }
+}
